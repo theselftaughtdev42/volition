@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Assets · Volition{% endblock %}
+{% block heading %}Assets{% endblock %}
+{% block content %}
+  {% if assets %}
+  <div class="tiles">
+    <div class="tile"><span class="label">Total paid</span><span class="figure">{{ total | money }}</span></div>
+    <div class="tile"><span class="label">Items</span><span class="figure">{{ assets | length }}</span></div>
+  </div>
+
+  <fieldset>
+    <legend>All assets</legend>
+    <table>
+      <thead>
+        <tr><th class="label">Item</th><th class="label">Bought</th><th class="label num">Paid</th></tr>
+      </thead>
+      <tbody>
+        {% for asset in assets %}
+        <tr>
+          <td><span class="stack">
+            <a href="/equipment/{{ asset.id }}">{{ asset.name }}</a>
+            <span class="hint">{{ [categories[asset.category], asset.supplier] | select | join(" · ") }}</span>
+          </span></td>
+          <td class="date">{{ asset.bought_on | dmy }}</td>
+          <td class="amount">{{ asset.cost | money }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </fieldset>
+  {% else %}
+  <p class="empty">No assets yet.</p>
+  {% endif %}
+  <div class="actions">
+    <a class="button primary" href="/equipment/new">+ New asset</a>
+  </div>
+{% endblock %}

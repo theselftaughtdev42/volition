@@ -13,7 +13,7 @@ def test_the_composed_app_serves_every_module() -> None:
 
     with TestClient(app, base_url="http://localhost") as c:
         assert c.get("/health").status_code == 200
-        for path in ("/invoicing/", "/subscriptions/"):
+        for path in ("/invoicing/", "/subscriptions/", "/equipment/"):
             res = c.get(path, follow_redirects=False)
             assert res.status_code == 303
             assert res.headers["location"] == "/business"

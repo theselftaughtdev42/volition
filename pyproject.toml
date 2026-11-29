@@ -1,6 +1,6 @@
 [project]
 name = "volition"
-version = "0.2.0"
+version = "0.0.0"  # Placeholder: the real version is tracked via git tags (vX.Y.Z on main).
 requires-python = ">=3.14"
 dependencies = [
     "email-validator>=2.3.0",
